@@ -1,6 +1,7 @@
-import {cart} from "../data/cart.js";
+import {cart,AddToCart} from "../data/cart.js";
 import { products } from "../data/products.js";
 
+//DOM Manipulation for Render Products
 products.map((product) => {
   document.querySelector(
     ".js-products-grid"
@@ -56,36 +57,13 @@ products.map((product) => {
         </div>`;
 });
 
+
+
+//DOM MAnipulation for Add to cart
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
-
-    const productid = products.find((p) => p.id === button.dataset.id).id;
-
-    const product = cart.find((p) => p.productId === button.dataset.id);
-
-    const select = document.querySelector(`.js-product-quantity-${productid}`);
-    if (!product) {
-      cart.push({
-        productId: productid,
-        quantity: Number(select.value),
-      });
-    } else {
-      product.quantity += Number(select.value);
-    }
-
-    let cartquantity = 0;
-    cart.forEach((item) => {
-      cartquantity += item.quantity;
-    });
-
-    const btn=document.querySelector(`.js-added-to-cart-${productid}`)
-    btn.style.opacity=1;
-
-    clearTimeout(btn.time)
-    btn.time=setTimeout(() => {
-      btn.style.opacity = 0; 
-    }, 2000);
-
-    document.querySelector(".js-cart-quantity").innerHTML = cartquantity;
+    const ProductId = products.find((p) => p.id === button.dataset.id).id;
+    AddToCart(ProductId); 
   });
+//
 });
