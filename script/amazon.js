@@ -1,3 +1,5 @@
+import {cart} from "../data/cart.js";
+
 products.map((product) => {
   document.querySelector(
     ".js-products-grid"
@@ -24,11 +26,11 @@ products.map((product) => {
           </div>
 
           <div class="product-quantity-container">
-            <select >
+            <select class="js-product-quantity-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
-              <option value="4">4</option>
+              <option value=4>4</option>
               <option value="5">5</option>
               <option value="6">6</option>
               <option value="7">7</option>
@@ -40,7 +42,7 @@ products.map((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
@@ -55,22 +57,34 @@ products.map((product) => {
 
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
+
     const productid = products.find((p) => p.id === button.dataset.id).id;
+
     const product = cart.find((p) => p.productId === button.dataset.id);
+    
+    const select = document.querySelector(`.js-product-quantity-${productid}`);
     if (!product) {
       cart.push({
         productId: productid,
-        quantity: 1,
+        quantity: Number(select.value),
       });
+    } else {
+      product.quantity += Number(select.value);
     }
-    else{
-        product.quantity++;
-    }
-    let cartquantity=0;
-    cart.forEach((item)=>{
-        cartquantity+=item.quantity
-    })
-    document.querySelector('.js-cart-quantity').innerHTML=cartquantity;
+
+    let cartquantity = 0;
+    cart.forEach((item) => {
+      cartquantity += item.quantity;
+    });
+
+    const btn=document.querySelector(`.js-added-to-cart-${productid}`)
+    btn.style.opacity=1;
+
+    clearTimeout(btn.time)
+    btn.time=setTimeout(() => {
+      btn.style.opacity = 0; 
+    }, 2000);
+
+    document.querySelector(".js-cart-quantity").innerHTML = cartquantity;
   });
 });
-
