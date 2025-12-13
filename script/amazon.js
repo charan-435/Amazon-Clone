@@ -1,5 +1,6 @@
 import {cart,AddToCart} from "../data/cart.js";
 import { products } from "../data/products.js";
+import { FormatCurrency } from "./utils/money.js";
 
 //DOM Manipulation for Render Products
 products.map((product) => {
@@ -24,7 +25,7 @@ products.map((product) => {
           </div>
 
           <div class="product-price">
-            $${(product.priceCents / 100).toFixed(2)}
+            $${FormatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
