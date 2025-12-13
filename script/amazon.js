@@ -1,5 +1,7 @@
-products.map((product)=>{
-    document.querySelector('.js-products-grid').innerHTML+=`<div class="product-container">
+products.map((product) => {
+  document.querySelector(
+    ".js-products-grid"
+  ).innerHTML += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
               src="${product.image}">
@@ -11,14 +13,14 @@ products.map((product)=>{
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.rating.stars*10}.png">
+              src="images/ratings/rating-${product.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${(product.priceCents/100).toFixed(2)}
+            $${(product.priceCents / 100).toFixed(2)}
           </div>
 
           <div class="product-quantity-container">
@@ -43,8 +45,27 @@ products.map((product)=>{
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart" data-id="${
+            product.id
+          }">
             Add to Cart
           </button>
-        </div>`
+        </div>`;
+});
+
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productid = products.find((p) => p.id === button.dataset.id).id;
+    const product = cart.find((p) => p.productId === button.dataset.id);
+    if (!product) {
+      cart.push({
+        productId: productid,
+        quantity: 1,
+      });
+    }
+    else{
+        product.quantity++;
+    }
+    console.log(cart);
+  });
 });
