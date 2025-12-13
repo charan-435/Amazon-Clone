@@ -1,12 +1,14 @@
-import {cart,AddToCart} from "../data/cart.js";
+import {cart,AddToCart,RemoveFromCart} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
 
 
-console.log(cart)
-cart.forEach((cartItem)=>{
+export function RenderCart()
+{
+    let html=``
+    cart.forEach((cartItem)=>{
     const product=products.find(p=>p.id===cartItem.ProductId)
-    document.querySelector('.js-order-summary').innerHTML+=`
+    html+=`
     <div class="cart-item-container">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
@@ -30,7 +32,7 @@ cart.forEach((cartItem)=>{
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary">
+                  <span class="delete-quantity-link link-primary js-delete-quantity-link" data-id=${product.id}>
                     Delete
                   </span>
                 </div>
@@ -82,4 +84,18 @@ cart.forEach((cartItem)=>{
               </div>
             </div>
           </div>`
+        })
+        document.querySelector('.js-order-summary').innerHTML=html
+}
+
+
+RenderCart()
+
+document.querySelectorAll('.js-delete-quantity-link').forEach((button)=>{
+    button.addEventListener('click',()=>{
+        
+        const productid=button.dataset.id;
+        RemoveFromCart(productid)
+        console.log(cart)
+    })
 })
