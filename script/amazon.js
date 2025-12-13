@@ -1,4 +1,5 @@
 import {cart} from "../data/cart.js";
+import { products } from "../data/products.js";
 
 products.map((product) => {
   document.querySelector(
@@ -61,7 +62,7 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
     const productid = products.find((p) => p.id === button.dataset.id).id;
 
     const product = cart.find((p) => p.productId === button.dataset.id);
-    
+
     const select = document.querySelector(`.js-product-quantity-${productid}`);
     if (!product) {
       cart.push({
