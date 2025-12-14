@@ -1,15 +1,29 @@
-import { cart, AddToCart, RemoveFromCart } from "../data/cart.js";
+import {
+  cart,
+  AddToCart,
+  RemoveFromCart,
+  CartQuantity,
+  SaveCart,
+  UpdateCartQuantity,
+} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
+import dayjs from " https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+import { DeliveryOptions } from "../data/deliveryoptions.js";
 
-export function RenderCart() {
+function RenderCheckout() {
   let html = ``;
   cart.forEach((cartItem) => {
+    const today = dayjs();
+    const option = DeliveryOptions.find(
+      (p) => p.id === cartItem.DeliveryOptionId
+    );
+    const deliverydate=today.add(option.DeliveryDays, "days").format("dddd, MMMM D");
     const product = products.find((p) => p.id === cartItem.ProductId);
     html += `
     <div class="cart-item-container js-cart-item-container-${product.id}">
             <div class="delivery-date">
-              Delivery date: Tuesday, June 21
+              Delivery date: ${deliverydate}
             </div>
 
             <div class="cart-item-details-grid">
@@ -29,9 +43,15 @@ export function RenderCart() {
                       cartItem.quantity
                     }</span>
                   </span>
-                  <span class="update-quantity-link link-primary">
+                  <input class="quantity-input js-quantity-input-${product.id}">
+                  <span class="update-quantity-link link-primary js-update-quantity-link" data-id="${
+                    product.id
+                  }">
                     Update
                   </span>
+                  <span class="save-quantity-link link-primary js-save-quantity-link" data-id="${
+                    product.id
+                  }">Save</span>
                   <span class="delete-quantity-link link-primary js-delete-quantity-link" data-id=${
                     product.id
                   }>
@@ -44,61 +64,104 @@ export function RenderCart() {
                 <div class="delivery-options-title">
                   Choose a delivery option:
                 </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-${product.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${product.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${product.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
-                  </div>
-                </div>
+                ${DeliveryOptionsHTML(product, cartItem)}
               </div>
             </div>
           </div>`;
   });
   document.querySelector(".js-order-summary").innerHTML = html;
 }
+RenderCheckout();
 
-RenderCart();
+function DeliveryOptionsHTML(product, cartItem) {
+  let html = ``;
+  DeliveryOptions.forEach((option) => {
+    const today = dayjs();
+    let PriceString = "";
+
+    if (!option.Price) {
+      PriceString = "FREE";
+    } else {
+      PriceString = `$${FormatCurrency(option.Price)}`;
+    }
+
+    let checked = "";
+    if (option.id === cartItem.DeliveryOptionId) checked = "checked";
+
+    html += `<div class="delivery-option">
+                  <input type="radio" ${checked}
+                    class="delivery-option-input"
+                    name="delivery-option-${product.id}">
+                  <div>
+                    <div class="delivery-option-date">
+                      ${today
+                        .add(option.DeliveryDays, "days")
+                        .format("dddd, MMMM D")}
+                    </div>
+                    <div class="delivery-option-price">
+                      ${PriceString} Shipping
+                    </div>
+                  </div>
+                </div>`;
+  });
+  return html;
+}
+
+function RenderCheckoutQuantity() {
+  document.querySelector(".js-checkout-header-middle-section").innerHTML = `
+Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} items</a
+          >)`;
+}
+
+RenderCheckoutQuantity();
 
 document.querySelectorAll(".js-delete-quantity-link").forEach((button) => {
   button.addEventListener("click", () => {
     const productid = button.dataset.id;
     RemoveFromCart(productid);
+
+    RenderCheckoutQuantity();
+  });
+});
+
+document.querySelectorAll(".js-update-quantity-link").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productid = button.dataset.id;
     const container = document.querySelector(
       `.js-cart-item-container-${productid}`
     );
-    container.remove();
+
+    container.classList.add("is-editing-quantity");
+    const input = document.querySelector(`.js-quantity-input-${productid}`);
+    input.addEventListener("keydown", (key) => {
+      if (key.key === "Enter") {
+        if (input.value == 0) {
+          RemoveFromCart(productid);
+        } else {
+          UpdateCartQuantity(productid, Number(input.value));
+        }
+        container.classList.remove("is-editing-quantity");
+        RenderCheckoutQuantity();
+      }
+    });
+  });
+});
+
+document.querySelectorAll(".js-save-quantity-link").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productid = button.dataset.id;
+    const container = document.querySelector(
+      `.js-cart-item-container-${productid}`
+    );
+
+    const input = document.querySelector(`.js-quantity-input-${productid}`);
+
+    if (input.value == 0) {
+      RemoveFromCart(productid);
+    } else {
+      UpdateCartQuantity(productid, Number(input.value));
+    }
+    container.classList.remove("is-editing-quantity");
+    RenderCheckoutQuantity();
   });
 });
