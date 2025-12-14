@@ -1,5 +1,5 @@
 import {cart,AddToCart, CartQuantity} from "../data/cart.js";
-import { products } from "../data/products.js";
+import { GetProduct, products } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
 
 //DOM Manipulation for Render Products
@@ -64,7 +64,7 @@ document.querySelector(".js-cart-quantity").innerHTML = CartQuantity();
 //DOM MAnipulation for Add to cart
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
-    const ProductId = products.find((p) => p.id === button.dataset.id).id;
+    const ProductId = GetProduct(button.dataset.id).id;
     AddToCart(ProductId); 
   });
 //

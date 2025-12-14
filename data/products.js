@@ -658,3 +658,7 @@ export const products = [
     ]
   }
 ];
+
+export function GetProduct(productId){
+  return products.find(p=>p.id===productId)
+}

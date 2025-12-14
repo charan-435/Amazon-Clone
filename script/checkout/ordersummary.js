@@ -7,22 +7,21 @@ import {
   UpdateCartQuantity,
   UpdateDeliveryOption,
 } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { GetProduct, products } from "../../data/products.js";
 import { FormatCurrency } from "../utils/money.js";
 import dayjs from " https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { DeliveryOptions } from "../../data/deliveryoptions.js";
+import { DeliveryOptions, GetDeliveryOption } from "../../data/deliveryoptions.js";
+import { RenderPaymentSummary } from "./paymentsummary.js";
 
-export function RenderCheckout() {
+export function RenderOrderSummary() {
   let html = ``;
   cart.forEach((cartItem) => {
     const today = dayjs();
-    const option = DeliveryOptions.find(
-      (p) => p.id === cartItem.DeliveryOptionId
-    );
+    const option = GetDeliveryOption(cartItem.DeliveryOptionId);
     const deliverydate = today
       .add(option.DeliveryDays, "days")
       .format("dddd, MMMM D");
-    const product = products.find((p) => p.id === cartItem.ProductId);
+    const product = GetProduct(cartItem.ProductId);
     html += `
     <div class="cart-item-container js-cart-item-container-${product.id}">
             <div class="delivery-date">
@@ -144,6 +143,7 @@ Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} it
           }
           container.classList.remove("is-editing-quantity");
           RenderCheckoutQuantity();
+          RenderPaymentSummary()
         }
       });
     });
@@ -165,14 +165,16 @@ Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} it
       }
       container.classList.remove("is-editing-quantity");
       RenderCheckoutQuantity();
+      RenderPaymentSummary();
     });
   });
 
   document.querySelectorAll(".js-delivery-option").forEach((option) => {
     option.addEventListener("click", () => {
       UpdateDeliveryOption(option.dataset.productId, option.dataset.deliveryId);
-      RenderCheckout();
+      RenderOrderSummary();
+      RenderPaymentSummary();
     });
   });
 }
-RenderCheckout();
+RenderOrderSummary();

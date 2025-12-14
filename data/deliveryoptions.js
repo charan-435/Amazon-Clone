@@ -15,3 +15,7 @@ export const DeliveryOptions=[
         Price:999
     }
 ]
+
+export function GetDeliveryOption(id){
+    return DeliveryOptions.find((p)=>p.id===id)
+}
