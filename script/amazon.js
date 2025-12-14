@@ -58,7 +58,13 @@ products.map((product) => {
         </div>`;
 });
 
-
+//Count Cart Quantity
+  let cartquantity = 0;
+  cart.forEach((item) => {
+    cartquantity += item.quantity;
+  });
+  document.querySelector(".js-cart-quantity").innerHTML = cartquantity;
+  //
 
 //DOM MAnipulation for Add to cart
 document.querySelectorAll(".js-add-to-cart").forEach((button) => {

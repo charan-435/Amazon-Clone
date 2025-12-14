@@ -1,14 +1,12 @@
-import {cart,AddToCart,RemoveFromCart} from "../data/cart.js";
+import { cart, AddToCart, RemoveFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
 
-
-export function RenderCart()
-{
-    let html=``
-    cart.forEach((cartItem)=>{
-    const product=products.find(p=>p.id===cartItem.ProductId)
-    html+=`
+export function RenderCart() {
+  let html = ``;
+  cart.forEach((cartItem) => {
+    const product = products.find((p) => p.id === cartItem.ProductId);
+    html += `
     <div class="cart-item-container js-cart-item-container-${product.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
@@ -27,12 +25,16 @@ export function RenderCart()
                 </div>
                 <div class="product-quantity">
                   <span>
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                    Quantity: <span class="quantity-label">${
+                      cartItem.quantity
+                    }</span>
                   </span>
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary js-delete-quantity-link" data-id=${product.id}>
+                  <span class="delete-quantity-link link-primary js-delete-quantity-link" data-id=${
+                    product.id
+                  }>
                     Delete
                   </span>
                 </div>
@@ -83,21 +85,20 @@ export function RenderCart()
                 </div>
               </div>
             </div>
-          </div>`
-        })
-        document.querySelector('.js-order-summary').innerHTML=html
+          </div>`;
+  });
+  document.querySelector(".js-order-summary").innerHTML = html;
 }
 
+RenderCart();
 
-RenderCart()
-
-document.querySelectorAll('.js-delete-quantity-link').forEach((button)=>{
-    button.addEventListener('click',()=>{
-        
-        const productid=button.dataset.id;
-        RemoveFromCart(productid)
-        const container =document.querySelector(`.js-cart-item-container-${productid}`)
-        container.remove()
-        
-    })
-})
+document.querySelectorAll(".js-delete-quantity-link").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productid = button.dataset.id;
+    RemoveFromCart(productid);
+    const container = document.querySelector(
+      `.js-cart-item-container-${productid}`
+    );
+    container.remove();
+  });
+});

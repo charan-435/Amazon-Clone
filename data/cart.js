@@ -1,14 +1,28 @@
-export let cart = [
-  {
-    ProductId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    quantity: 1,
-  },
-  {
-    ProductId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
-    quantity: 2,
-  },
-  
-];
+
+
+
+function SaveCart(){
+  localStorage.setItem("cart",JSON.stringify(cart));
+}
+function LoadCart()
+{
+  return JSON.parse(localStorage.getItem("cart")) || [];
+}
+export let cart = LoadCart();
+console.log(cart)
+
+export function RenderCart()
+{
+  //Count Cart Quantity
+  let cartquantity = 0;
+  cart.forEach((item) => {
+    cartquantity += item.quantity;
+  });
+  document.querySelector(".js-cart-quantity").innerHTML = cartquantity;
+  //
+
+}
+
 export function AddToCart(productid) {
   //Add selected quantity to cart
   const product = cart.find((p) => p.ProductId === productid);
@@ -22,15 +36,9 @@ export function AddToCart(productid) {
     product.quantity += Number(select.value);
   }
   //
-
-  //Count Cart Quantity
-  let cartquantity = 0;
-  cart.forEach((item) => {
-    cartquantity += item.quantity;
-  });
-  document.querySelector(".js-cart-quantity").innerHTML = cartquantity;
-  //
-
+  SaveCart();
+  RenderCart();
+  
   //Styling
   const btn = document.querySelector(`.js-added-to-cart-${productid}`);
   btn.style.opacity = 1;
@@ -47,4 +55,5 @@ export function RemoveFromCart(productid) {
   if (index != -1) {
     cart.splice(index, 1);
   }
+  SaveCart();
 }
