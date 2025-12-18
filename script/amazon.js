@@ -1,7 +1,7 @@
 import {cart,AddToCart, CartQuantity} from "../data/cart.js";
 import { GetProduct, products } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
-import "../data/cart-oop.js"
+
 
 //DOM Manipulation for Render Products
 products.map((product) => {
