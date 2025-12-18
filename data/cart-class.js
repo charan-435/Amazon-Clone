@@ -1,14 +1,14 @@
 class Cart {
   CartItems;
-  storagekey;
+  #storagekey;
 
   constructor(storagekey) {
-    this.storagekey = storagekey;
-    this.LoadCart();
+    this.#storagekey = storagekey;
+    this.#LoadCart();
   }
 
-  LoadCart() {
-    this.CartItems = JSON.parse(localStorage.getItem(this.storagekey)) || [];
+  #LoadCart() {
+    this.CartItems = JSON.parse(localStorage.getItem(this.#storagekey)) || [];
   }
   SaveCart() {
     localStorage.setItem(this.storagekey, JSON.stringify(this.CartItems));
