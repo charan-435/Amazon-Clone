@@ -11,6 +11,21 @@ class Product {
     this.rating = product.rating;
     this.priceCents = product.priceCents;
   }
+  ExtraInfoHTML(){
+    return ``;
+  }
+}
+
+class Clothing extends Product {
+  sizeChartLink;
+
+  constructor(product) {
+    super(product);
+    this.sizeChartLink = product.sizeChartLink;
+  }
+  ExtraInfoHTML(){
+    return `<a href="images/clothing-size-chart.png" target="_blank">Size Chart</a>`;
+  }
 }
 
 export const products = [
@@ -91,6 +106,7 @@ export const products = [
       count: 317,
     },
     priceCents: 2400,
+    type:"clothing",
     keywords: ["hoodies", "sweaters", "apparel"],
   },
   {
@@ -485,10 +501,16 @@ export const products = [
     keywords: ["sweaters", "hoodies", "apparel", "mens"],
   },
 ].map((product) => {
-  return new Product(product);
+  if (product.type === "clothing") {
+    return new Clothing(product);
+  } else {
+    return new Product(product);
+  }
 });
+
+const shirt = products[2];
+console.log(shirt);
 
 export function GetProduct(productId) {
   return products.find((p) => p.id === productId);
 }
-

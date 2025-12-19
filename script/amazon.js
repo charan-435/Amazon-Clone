@@ -44,6 +44,8 @@ products.map((product) => {
             </select>
           </div>
 
+          ${product.ExtraInfoHTML()}
+
           <div class="product-spacer"></div>
 
           <div class="added-to-cart js-added-to-cart-${product.id}">
@@ -67,7 +69,6 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
   button.addEventListener("click", () => {
     const ProductId = GetProduct(button.dataset.id).id;
     AddToCart(ProductId);
-    cart.AddToCart()
 
   });
 //
