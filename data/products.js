@@ -491,5 +491,4 @@ export const products = [
 export function GetProduct(productId) {
   return products.find((p) => p.id === productId);
 }
-const pro1 = new Product(products[0]);
-console.log(11  );
+
