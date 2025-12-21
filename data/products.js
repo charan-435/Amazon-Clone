@@ -29,10 +29,14 @@ class Clothing extends Product {
 }
 
 export let products = [];
-export function LoadProducts(fun) {
-  const req = new XMLHttpRequest();
-  req.addEventListener("load", () => {
-    products = JSON.parse(req.response).map((product) => {
+export function LoadProductsFetch(){
+
+  const promise =fetch(
+    "https://supersimplebackend.dev/products"
+  ).then((response)=>{
+    return response.json()
+  }).then((data)=>{
+    products = data.map((product) => {
       if (product.type === "clothing") {
         return new Clothing(product);
       } else {
@@ -40,11 +44,34 @@ export function LoadProducts(fun) {
       }
     });
     console.log("Loaded Products");
-    fun();
-  });
-  req.open("GET", "https://supersimplebackend.dev/products");
-  req.send();
+    
+  })
+
+  return promise
 }
+
+//  
+
+
+
+
+
+// export function LoadProducts(fun) {
+//   const req = new XMLHttpRequest();
+//   req.addEventListener("load", () => {
+//     products = JSON.parse(req.response).map((product) => {
+//       if (product.type === "clothing") {
+//         return new Clothing(product);
+//       } else {
+//         return new Product(product);
+//       }
+//     });
+//     console.log("Loaded Products");
+//     fun();
+//   });
+//   req.open("GET", "https://supersimplebackend.dev/products");
+//   req.send();
+// }
 
 
 // export const products = [

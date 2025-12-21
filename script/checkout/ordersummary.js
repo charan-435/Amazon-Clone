@@ -7,7 +7,7 @@ import {
   UpdateCartQuantity,
   UpdateDeliveryOption,
 } from "../../data/cart.js";
-import { GetProduct, products,LoadProducts } from "../../data/products.js";
+import { GetProduct, products,LoadProductsFetch } from "../../data/products.js";
 import { FormatCurrency } from "../utils/money.js";
 import dayjs from " https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { DeliveryOptions, GetDeliveryOption } from "../../data/deliveryoptions.js";
