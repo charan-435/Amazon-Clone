@@ -14,7 +14,7 @@ import { DeliveryOptions, GetDeliveryOption } from "../../data/deliveryoptions.j
 import { RenderPaymentSummary } from "./paymentsummary.js";
 
 
-LoadProducts(RenderOrderSummary)
+
 
 export function RenderOrderSummary() {
   let html = ``;
@@ -176,7 +176,7 @@ Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} it
   document.querySelectorAll(".js-delivery-option").forEach((option) => {
     option.addEventListener("click", () => {
       UpdateDeliveryOption(option.dataset.productId, option.dataset.deliveryId);
-      RenderOrderSummary;
+      RenderOrderSummary();
       RenderPaymentSummary();
     });
   });

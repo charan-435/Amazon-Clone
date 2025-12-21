@@ -4,7 +4,7 @@ import { GetProduct, products ,LoadProducts} from "../../data/products.js";
 import { FormatCurrency } from "../utils/money.js";
 
 
-LoadProducts(RenderPaymentSummary)
+
 
 export function RenderPaymentSummary() {
   let CartPrice = 0,

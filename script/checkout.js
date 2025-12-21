@@ -5,5 +5,14 @@ import { LoadProducts } from "../data/products.js"
 import "../data/backendprac.js"
 
 
-LoadProducts(RenderOrderSummary)
-LoadProducts(RenderPaymentSummary)
+new Promise((resolve)=>{
+    LoadProducts(resolve)
+}).then(()=>{
+    RenderPaymentSummary()
+    RenderOrderSummary()
+})
+
+// LoadProducts(()=>{
+//     RenderPaymentSummary()
+//     RenderOrderSummary()
+// })
