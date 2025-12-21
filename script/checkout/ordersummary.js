@@ -7,11 +7,14 @@ import {
   UpdateCartQuantity,
   UpdateDeliveryOption,
 } from "../../data/cart.js";
-import { GetProduct, products } from "../../data/products.js";
+import { GetProduct, products,LoadProducts } from "../../data/products.js";
 import { FormatCurrency } from "../utils/money.js";
 import dayjs from " https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { DeliveryOptions, GetDeliveryOption } from "../../data/deliveryoptions.js";
 import { RenderPaymentSummary } from "./paymentsummary.js";
+
+
+LoadProducts(RenderOrderSummary)
 
 export function RenderOrderSummary() {
   let html = ``;
@@ -122,6 +125,7 @@ Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} it
       const productid = button.dataset.id;
       RemoveFromCart(productid);
       RenderCheckoutQuantity();
+      RenderPaymentSummary();
     });
   });
 
@@ -172,9 +176,9 @@ Checkout (<a class="return-to-home-link" href="amazon.html">${CartQuantity()} it
   document.querySelectorAll(".js-delivery-option").forEach((option) => {
     option.addEventListener("click", () => {
       UpdateDeliveryOption(option.dataset.productId, option.dataset.deliveryId);
-      RenderOrderSummary();
+      RenderOrderSummary;
       RenderPaymentSummary();
     });
   });
 }
-RenderOrderSummary();
+

@@ -1,13 +1,15 @@
-import {cart,AddToCart, CartQuantity} from "../data/cart.js";
-import { GetProduct, products } from "../data/products.js";
+import { cart, AddToCart, CartQuantity } from "../data/cart.js";
+import { GetProduct, products, LoadProducts } from "../data/products.js";
 import { FormatCurrency } from "./utils/money.js";
 
+LoadProducts(RenderProductsGrid);
 
-//DOM Manipulation for Render Products
-products.map((product) => {
-  document.querySelector(
-    ".js-products-grid"
-  ).innerHTML += `<div class="product-container">
+function RenderProductsGrid() {
+  //DOM Manipulation for Render Products
+  products.map((product) => {
+    document.querySelector(
+      ".js-products-grid"
+    ).innerHTML += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
               src="${product.image}">
@@ -59,17 +61,15 @@ products.map((product) => {
             Add to Cart
           </button>
         </div>`;
-});
-
- 
-document.querySelector(".js-cart-quantity").innerHTML = CartQuantity();
-
-//DOM MAnipulation for Add to cart
-document.querySelectorAll(".js-add-to-cart").forEach((button) => {
-  button.addEventListener("click", () => {
-    const ProductId = GetProduct(button.dataset.id).id;
-    AddToCart(ProductId);
-
   });
-//
-});
+
+  document.querySelector(".js-cart-quantity").innerHTML = CartQuantity();
+
+  //DOM MAnipulation for Add to cart
+  document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+    button.addEventListener("click", () => {
+      const ProductId = GetProduct(button.dataset.id).id;
+      AddToCart(ProductId);
+    }); //
+  });
+}

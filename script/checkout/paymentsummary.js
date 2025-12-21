@@ -1,7 +1,10 @@
 import { cart, CartQuantity } from "../../data/cart.js";
 import { DeliveryOptions, GetDeliveryOption } from "../../data/deliveryoptions.js";
-import { GetProduct, products } from "../../data/products.js";
+import { GetProduct, products ,LoadProducts} from "../../data/products.js";
 import { FormatCurrency } from "../utils/money.js";
+
+
+LoadProducts(RenderPaymentSummary)
 
 export function RenderPaymentSummary() {
   let CartPrice = 0,
